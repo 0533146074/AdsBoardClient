@@ -3,7 +3,6 @@
   font-family: 'Assistant', 'Alef', 'Rubik', Arial, sans-serif !important;
 }
 
-/* רקע מאחורי הדיאלוג */
 .dialog-backdrop {
   position: fixed;
   top: 0;
@@ -17,37 +16,32 @@
   z-index: 999;
 }
 
-/* קופסת הדיאלוג */
 .dialog {
   background: white;
   padding: 0;
   border-radius: 18px;
   box-shadow: 0 8px 28px rgba(0,0,0,0.25);
   max-height: 90vh;
-  overflow: hidden;        /* חשוב! לא לתת לטופס לברוח החוצה */
+  overflow: hidden;      
   display: flex;
   flex-direction: column;
 }
 
-/* הטופס בפנים */
 .dialog app-ad-form {
   display: block;
 }
 
-/* כוכבית */
 .required {
   color: #e74c3c;
   font-weight: bold;
 }
 
-/* הודעות שגיאה */
 .error {
   color: #e74c3c;
   font-size: 13px;
   margin-top: 4px;
 }
 
-/* סימון שדה לא תקין */
 input.ng-invalid.ng-touched,
 textarea.ng-invalid.ng-touched {
   border-color: #e74c3c !important;

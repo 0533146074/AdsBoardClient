@@ -15,7 +15,6 @@
   flex-wrap: wrap;
 }
 
-/* כפתור מיקום */
 .loc-btn {
   background: #4a89ff;
   color: #fff;
@@ -31,7 +30,6 @@
 }
 .loc-btn:hover { background: #3a73d8; }
 
-/* שדה מספר */
 .distance-input {
   width: 90px;
   padding: 7px;
@@ -46,7 +44,6 @@
   box-shadow: 0 0 5px rgba(74,137,255,0.4);
 }
 
-/* כפתור סינון */
 .apply-btn {
   background: #27b06e;
   color: #fff;
@@ -58,7 +55,6 @@
 }
 .apply-btn:hover { background: #1f955c; }
 
-/* כפתור ניקוי */
 .clear-btn {
   background: #ff6464;
   color: #fff;
@@ -96,7 +92,6 @@
   color: #ff4d4d;
 }
 
-/* מצב כפתור מושבת */
 button:disabled {
   background: #c7cfde !important;
   cursor: not-allowed;
