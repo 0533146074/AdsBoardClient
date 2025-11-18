@@ -1,0 +1,32 @@
+<div class="location-filter">
+
+    <div class="row">
+
+        <label>טווח (ק״מ):</label>
+        <input type="number" [(ngModel)]="distance" min="1" max="200" placeholder="טווח (ק״מ)" class="distance-input" />
+
+        <button class="apply-btn" (click)="apply()" [disabled]="lat === null || lng === null">
+            סנן לפי מיקום
+        </button>
+
+        <button class="clear-btn" (click)="clear()">
+            איפוס
+        </button>
+
+        <button class="loc-btn" (click)="showOrRefreshLocation()">
+            <span class="icon">📍</span>
+            הצג מיקום נוכחי
+        </button>
+
+    </div>
+
+    @if (showAddress && address) {
+    <div class="address-box">
+        <button class="close-address" (click)="showAddress = false">✖</button>
+        <strong>המיקום שלך:</strong>
+        <p>{{ address }}</p>
+    </div>
+    }
+
+
+</div>

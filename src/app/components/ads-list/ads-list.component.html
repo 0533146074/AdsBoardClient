@@ -1,0 +1,79 @@
+<div class="top-bar">
+
+  <!-- 🔹 צד ימין: חיפוש + קטגוריות + סינון מיקום -->
+  <div class="filters">
+
+    <!-- כרטיס חיפוש -->
+    <div class="search-card">
+      <div class="search-row">
+
+        <input type="text" placeholder="חיפוש..." [(ngModel)]="searchText" (input)="applyFilters()" />
+
+        <select [(ngModel)]="selectedCategory" (change)="applyFilters()">
+          <option value="">כל הקטגוריות</option>
+          @for (cat of categories; track cat) {
+          <option [value]="cat">{{ cat }}</option>
+          }
+        </select>
+
+      </div>
+    </div>
+
+    <!-- כרטיס סינון מיקום -->
+    <app-location-filter (filterRequested)="applyLocationFilter($event)" (clearRequested)="clearLocationFilter()">
+    </app-location-filter>
+
+  </div>
+
+  <!-- 🔹 צד שמאל: כפתור יצירת מודעה -->
+  <button class="create-btn" (click)="openCreate()">➕ יצירת מודעה</button>
+
+</div>
+
+
+<!-- 🔹 גריד מודעות -->
+<div class="ads-grid">
+
+  @for (ad of filteredAds; track ad.id) {
+
+  <div class="ad-card">
+
+    @if (ad.imageUrl) {
+    <img class="ad-img" [src]="'https://localhost:44303' + ad.imageUrl" alt="ad image" />
+    }
+
+    <h3>{{ ad.title }}</h3>
+    <p class="desc">{{ ad.description }}</p>
+    <p class="price">{{ ad.price }} ₪</p>
+
+    <div class="small-info">
+      @if (ad.category) { <div>קטגוריה: {{ ad.category }}</div> }
+      <div>שם: {{ ad.authorName }}</div> 
+      <div>טלפון: {{ ad.phone }}</div> 
+      @if (ad.locationText) { <div>כתובת: {{ ad.locationText }}</div> }
+      @if (ad.address) { <div>מיקום: {{ ad.address }}</div> }
+    </div>
+
+    <div class="actions">
+      <button class="edit" (click)="openEdit(ad)">✏️</button>
+      <button class="delete" (click)="deleteAd(ad.id)">🗑️</button>
+    </div>
+
+  </div>
+
+  }
+
+  @empty() {
+  <div class="empty">אין מודעות להצגה</div>
+  }
+
+</div>
+
+
+@if (isDialogOpen) {
+<div class="dialog-backdrop">
+  <div class="dialog">
+    <app-ad-form [ad]="selectedAd" (save)="onSave($event)" (close)="closeDialog()"></app-ad-form>
+  </div>
+</div>
+}

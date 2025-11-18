@@ -1,0 +1,90 @@
+<div class="form-container">
+
+  <h2>{{ ad ? 'עריכת מודעה' : 'יצירת מודעה חדשה' }}</h2>
+
+  <form [formGroup]="adForm" (ngSubmit)="submit()">
+    <div class="label-row">
+      <span>כותרת</span>
+      <span class="required">*</span>
+    </div>
+    <input formControlName="title" type="text" />
+    @if(adForm.get('title')?.invalid && adForm.get('title')?.touched) {
+    <div class="error">שדה חובה </div>
+    }
+
+    <div class="label-row">
+      <span>תיאור</span>
+      <span class="required">*</span>
+    </div>
+    <input formControlName="description" type="text" />
+    @if(adForm.get('description')?.invalid && adForm.get('description')?.touched) {
+    <div class="error">שדה חובה </div>
+    }
+
+    <div class="label-row">
+      <span>מחיר</span>
+      <span class="required">*</span>
+    </div>
+    <input formControlName="price" type="number" />
+    @if(adForm.get('price')?.invalid && adForm.get('price')?.touched) {
+    <div class="error">שדה חובה </div>
+    }
+
+    <label>
+      קטגוריה:
+      <input formControlName="category" type="text" />
+    </label>
+
+    <div class="label-row">
+      <span>שם אשי קשר</span>
+      <span class="required">*</span>
+    </div>
+    <input formControlName="authorName" type="text" />
+    @if(adForm.get('authorName')?.invalid && adForm.get('authorName')?.touched) {
+    <div class="error">שדה חובה </div>
+    }
+
+    <div class="label-row">
+      <span>טלפון</span>
+      <span class="required">*</span>
+    </div>
+    <input formControlName="phone" type="text" />
+    @if(adForm.get('phone')?.invalid && adForm.get('phone')?.touched) {
+    <div class="error">שדה חובה </div>
+    }
+
+    <label>
+      מיקום (טקסט חופשי):
+      <input formControlName="locationText" type="text" />
+    </label>
+
+    <label>
+      בחר תמונה:
+      <input type="file" (change)="onFileSelected($event)" accept="image/*" />
+    </label>
+
+    @if(imagePreview) {
+    <div class="image-preview">
+      <img [src]="imagePreview" alt="preview" />
+    </div>
+    }
+
+
+    <button type="button" (click)="useCurrentLocation()">
+      📍 השתמש במיקום הנוכחי שלי
+    </button>
+
+    @if (adForm.value.address) {
+    <div class="location-box">
+      <strong>כתובת שנמצאה:</strong>
+      <p>{{ adForm.value.address }}</p>
+    </div>
+    }
+
+    <div class="btns">
+      <button type="submit" [disabled]="adForm.invalid">💾 שמירה</button>
+      <button type="button" class="cancel" (click)="onCancel()">ביטול</button>
+    </div>
+
+  </form>
+</div>
